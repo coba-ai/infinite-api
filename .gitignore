@@ -1,0 +1,35 @@
+*.gem
+*.rbc
+.bundle/
+.config/
+.yardoc/
+coverage/
+doc/
+pkg/
+tmp/
+vendor/bundle/
+Gemfile.lock
+.rspec_status
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# VCR cassettes are NEVER committed. Every response body would contain
+# the recording account's org identity, record IDs, timestamps, etc. —
+# token filtering doesn't scrub those. See README "Testing model" for
+# the rationale. spec/support/vcr.rb is configured defensively in case
+# someone records locally.
+spec/fixtures/vcr_cassettes/
+
+# Infinite's reference documentation is gated behind a passcode at
+# docs.infinite.dev. The fetched markdown and OpenAPI JSON live under
+# docs/ for local development only — don't republish someone else's
+# gated content to a public repo. Regeneratable via script/regen_docs.sh.
+docs/01_introduction.md
+docs/ref_*.md
+docs/llms.txt
+docs/openapi_*.json
+docs/generated_attrs.txt
+
+# API_SURFACE.md is SDK-specific analysis and is safe to commit.

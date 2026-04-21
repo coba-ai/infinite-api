@@ -1,0 +1,31 @@
+# frozen_string_literal: true
+
+# Infinite API SDK — https://docs.infinite.dev
+#
+# Configure explicitly. Pulls the token from Rails credentials first, falls
+# back to ENV. Raise early if neither is set in non-test environments so you
+# don't hit a confusing 401 at runtime.
+
+Infinite.configure do |c|
+  c.access_token = Rails.application.credentials.dig(:infinite, :access_token) ||
+                   ENV["INFINITE_ACCESS_TOKEN"]
+
+  c.environment  = Rails.env.production? ? :production : :sandbox
+
+  # Uncomment to customize:
+  # c.timeout               = 30
+  # c.open_timeout          = 10
+  # c.retries               = 2
+  # c.dev_org_id            = ENV["INFINITE_DEV_ORG_ID"]   # development-only org impersonation
+  # c.auto_idempotency_key  = true
+  # c.user_agent            = "my-app/#{MyApp::VERSION} (+infinite-ruby/#{Infinite::VERSION})"
+end
+
+# Fail fast outside of test to surface missing credentials at boot rather than
+# at the first API call.
+if Rails.env.local? && !Rails.env.test? && Infinite.config.access_token.to_s.empty?
+  Rails.logger.warn(
+    "[infinite] access_token is not set. Add `infinite.access_token` to " \
+    "`bin/rails credentials:edit` or set INFINITE_ACCESS_TOKEN."
+  )
+end

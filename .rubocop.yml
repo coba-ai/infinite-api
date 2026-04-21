@@ -1,0 +1,102 @@
+# rubocop-rspec is a dev-dep but currently incompatible with this RuboCop
+# version (rubocop-rspec_rails transitive load fails on 1.86+). Re-enable
+# once the upstream pin is resolved.
+# require:
+#   - rubocop-rspec
+
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 3.1
+  SuggestExtensions: false
+  Exclude:
+    - "vendor/**/*"
+    - "tmp/**/*"
+    - "pkg/**/*"
+    - "bin/**/*"
+    - "docs/**/*"
+
+Style/Documentation:
+  Enabled: false
+
+Style/FrozenStringLiteralComment:
+  Enabled: true
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+Style/StringLiteralsInInterpolation:
+  EnforcedStyle: double_quotes
+
+Metrics/MethodLength:
+  Max: 25
+
+Metrics/ClassLength:
+  Max: 400
+
+Metrics/AbcSize:
+  Max: 30
+
+Metrics/BlockLength:
+  Exclude:
+    - "spec/**/*_spec.rb"
+    - "spec/support/**/*"
+    - "**/*.gemspec"
+    - "Rakefile"
+
+Metrics/ParameterLists:
+  Max: 7
+  Exclude:
+    - "spec/support/**/*"
+
+Metrics/CyclomaticComplexity:
+  Max: 11
+  Exclude:
+    - "script/**/*"
+
+Metrics/PerceivedComplexity:
+  Max: 10
+  Exclude:
+    - "script/**/*"
+
+# Short parameter names are idiomatic for iterators, DSL options, and
+# comparison helpers in this SDK.
+Naming/MethodParameterName:
+  MinNameLength: 1
+  AllowedNames:
+    - n
+    - k
+    - v
+    - id
+    - io
+    - op
+    - a
+    - b
+    - on
+    - fk
+
+# This cop flags non-bang methods returning boolean-ish values as predicates.
+# Our +delete_*+ and +verify!+ helpers return truthy for convenience and
+# would read worse as predicates.
+Naming/PredicateMethod:
+  Enabled: false
+
+# `has_many` is the ActiveRecord-convention name; renaming to `many?` is
+# wrong for a DSL that mirrors AR.
+Naming/PredicatePrefix:
+  Enabled: false
+
+# Dev deps listed in the gemspec is a valid pattern (matches many mainstream
+# gems); we don't enforce Gemfile-only placement.
+Gemspec/DevelopmentDependencies:
+  Enabled: false
+
+# Global variables are a convenient way to share simple state across the
+# ad-hoc sections of the sandbox verification script.
+Style/GlobalVars:
+  Exclude:
+    - "script/**/*"
+
+Layout/LineLength:
+  Max: 120
+  Exclude:
+    - "spec/**/*"
